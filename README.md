@@ -54,13 +54,33 @@
 obesity-risk-prediction/
 ├── data/                       # Навчальний (train.csv) та тестовий (test.csv) датасети з Kaggle
 ├── notebooks/
-│   └── main_analysis.ipynb     # Основний ноутбук (Cleaning, EDA, Modeling, Storytelling)
+│   └── main_analysis.ipynb     # Основний ноутбук (Cleaning, EDA, Modeling, Submission, Storytelling)
 ├── src/                        # Допоміжні Python-скрипти (за потреби)
-├── images/                     # Збережені графіки у високій якості для презентації
+├── images/                     # Збережені графіки у високій якості (300 dpi) для презентації
+├── submission.csv              # Файл прогнозів для перевірки на Kaggle (Late Submission)
 ├── .gitignore                  # Ігнорування .venv, кешу, налаштувань IDE
 ├── requirements.txt            # Список необхідних Python-бібліотек
-└── README.md                   # Опис проєкту та інструкція запуску
+└── README.md                   # Опис проєкту, результати та інструкція запуску
 ```
+
+---
+
+## Результати моделювання
+
+Порівняння 4 моделей на стратифікованому розбитті (80/20) та 5-fold Stratified Cross-Validation:
+
+| Модель | 5-Fold CV Accuracy | CV Std | Val Accuracy | Val Macro F1 |
+| :--- | :---: | :---: | :---: | :---: |
+| **`HistGradientBoosting`** | **0.8985** | 0.0043 | **0.9027** | **0.8914** |
+| `RandomForest` | 0.8968 | 0.0029 | 0.8955 | 0.8835 |
+| `DecisionTree` (`max_depth=10`) | 0.8767 | 0.0042 | 0.8796 | 0.8667 |
+| `LogisticRegression` (`StandardScaler`) | 0.8611 | 0.0047 | 0.8589 | 0.8423 |
+
+### Ключові висновки
+
+- Найкраща модель (`HistGradientBoostingClassifier`) досягає **90.27%** точності на валідації, при цьому групи найвищого ризику (`Obesity_Type_II` та `Obesity_Type_III`) розпізнаються з recall **97.1%–99.8%**.
+- Основні драйвери прогнозу за Permutation Importance: `Weight`, `BMI`, `Gender`, `FCVC`, `Age`, а також фактори способу життя (`CALC`, `FAF`, `FAVC`, `CH2O`).
+- Усі 7 презентаційних графіків збережено у папці `images/` (включно з Confusion Matrix, Permutation Importance та локальним «What-If» кейсом пацієнта), а фінальний прогноз для тестової вибірки — у `submission.csv`.
 
 ---
 
